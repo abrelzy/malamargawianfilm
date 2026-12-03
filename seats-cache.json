@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "timestamp": 1796265837,
+  "timestamp": 1796337904,
   "data": {
     "13": {
       "remaining": 205,
@@ -32,15 +32,15 @@
       "text": "sisa 165 kursi",
       "raw": "165 dari 220"
     },
-    "pirunduk": {
-      "remaining": 958,
-      "text": "sisa 958 tiket",
-      "raw": "958 dari 1000"
-    },
     "batulicin-bulik": {
       "remaining": 26,
       "text": "sisa 26 kursi",
       "raw": "26 dari 147"
+    },
+    "kcm-bulik": {
+      "remaining": 205,
+      "text": "sisa 205 kursi",
+      "raw": "205 dari 205"
     }
   }
 }

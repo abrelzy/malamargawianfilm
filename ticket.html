@@ -781,13 +781,14 @@
         <div class="arrow-icon">→</div>
       </div>
 
-      <!-- 3. KOTA CINEMA MALL BANJARMASIN (COMING SOON) -->
-      <div class="venue-item is-disabled" data-id="kcm" title="Opening Soon">
+      <!-- 3. KOTA CINEMA MALL BANJARMASIN (ACTIVE) -->
+      <div class="venue-item" data-id="kcm">
         <div class="venue-info">
+          <span class="venue-date-badge">5 December 2026</span>
           <div class="venue-name">Kota Cinema Mall Banjarmasin</div>
-          <span class="venue-sub">Organized by Forum Sineas Banua</span>
+          <span class="venue-sub">Organized by Forum Sineas Banua & BanuaTix</span>
         </div>
-        <div class="venue-tag-status">Coming Soon</div>
+        <div class="arrow-icon">→</div>
       </div>
 
       <!-- 4. NSC KOTABARU (COMING SOON) -->
@@ -1074,6 +1075,82 @@
     </div>
   </div>
 
+  <!-- FLOATING MODAL SHOWTIME (KOTA CINEMA MALL BANJARMASIN) -->
+  <div class="modal-overlay" id="kcmModal" role="dialog" aria-modal="true" aria-labelledby="modalKcmTitle">
+    <div class="floating-dialog">
+      <button type="button" class="btn-close-modal" id="modalKcmClose" aria-label="Close">✕</button>
+
+      <div class="modal-scroll-area">
+        <div class="modal-header-venue">
+          <h2 id="modalKcmTitle">Kota Cinema Mall Banjarmasin</h2>
+          <p>
+            Organized by Forum Sineas Banua · Studio 1 · 5 December 2026<br>
+            <a href="https://banuatix.com/movies/bulik-bakisah" target="_blank" rel="noopener noreferrer"
+              class="bfa-more-info">
+              Official BanuaTix Website →
+            </a>
+          </p>
+        </div>
+
+        <!-- PACKAGE: BULIK BAKISAH (INCLUDE MALAMAR GAWIAN) -->
+        <div class="package-card highlight">
+          <div class="poster-hero">
+            <img src="images/poster-bulik-bakisah.jpg" alt="Poster Bulik Bakisah"
+              onerror="this.src='images/screenings/schedule-balairung.jpg'">
+            <div class="poster-hero-overlay"></div>
+            <div class="poster-hero-badges">
+              <span class="package-badge-tag">Bulik Bakisah</span>
+              <span class="package-price-badge">Rp50,000 / ticket</span>
+            </div>
+          </div>
+
+          <div class="package-body">
+            <div class="featured-callout">
+              <span><strong>Malamar Gawian</strong> is featured in this session</span>
+            </div>
+
+            <h3 class="package-title">Bulik Bakisah</h3>
+
+            <p class="package-synopsis">
+              Setiap cerita memiliki perjalanan. Setiap karakter menyimpan pengalaman yang layak untuk didengar. Bulik
+              Bakisah menghadirkan lima film omnibus drama yang mengeksplorasi berbagai kisah, emosi, dan perspektif
+              melalui karya-karya sinema Banua.
+            </p>
+
+            <div class="film-roster-box">
+              <strong>Films Included:</strong> <strong>Malamar Gawian</strong>, Rasi Arah Pulang, Jangan Dicium, Misi
+              41, Tamakan Dabu
+            </div>
+
+            <!-- JADWAL SABTU 5 DES -->
+            <div class="schedule-day-block">
+              <span class="day-title">Saturday, 5 December 2026 · Studio 1</span>
+              <div class="slots-row">
+                <div class="time-chip" data-film-id="kcm-bulik" data-pkg="Bulik Bakisah" data-date="5 December 2026"
+                  data-time="19.30" data-url="https://banuatix.com/movies/bulik-bakisah">
+                  <span class="time-val">19.30 WITA</span>
+                  <span class="time-seats" id="seat-kcm-bulik">205 seats left</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- /.modal-scroll-area -->
+
+      <!-- REDIRECT ACTION (FLOATING BOTTOM BAR) -->
+      <div class="booking-bar">
+        <div class="modal-scroll-guide" id="scrollGuideKcm" title="Scroll down to view session details">
+          <span>Scroll down for session details</span>
+          <span class="scroll-arrow-anim">↓</span>
+        </div>
+        <button type="button" id="btnBuyKcmTicket" class="btn-buy-ticket" disabled>
+          <span id="btnBuyKcmText">Select a Showtime to Continue</span>
+        </button>
+        <p class="disclaimer">You will be redirected to the official BanuaTix ticketing portal (banuatix.com).</p>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer>
     <span>Malamar Gawian © 2026</span>
@@ -1082,17 +1159,23 @@
   <script>
     const balairungCard = document.querySelector('.venue-item[data-id="balairung"]');
     const batulicinCard = document.querySelector('.venue-item[data-id="batulicin"]');
+    const kcmCard = document.querySelector('.venue-item[data-id="kcm"]');
     const showtimeModal = document.getElementById('showtimeModal');
     const batulicinModal = document.getElementById('batulicinModal');
+    const kcmModal = document.getElementById('kcmModal');
     const modalClose = document.getElementById('modalClose');
     const modalBatulicinClose = document.getElementById('modalBatulicinClose');
+    const modalKcmClose = document.getElementById('modalKcmClose');
     const btnBuyTicket = document.getElementById('btnBuyTicket');
     const btnBuyText = document.getElementById('btnBuyText');
     const btnBuyBatulicinTicket = document.getElementById('btnBuyBatulicinTicket');
     const btnBuyBatulicinText = document.getElementById('btnBuyBatulicinText');
+    const btnBuyKcmTicket = document.getElementById('btnBuyKcmTicket');
+    const btnBuyKcmText = document.getElementById('btnBuyKcmText');
 
     let selectedTicketUrl = null;
     let selectedBatulicinUrl = null;
+    let selectedKcmUrl = null;
 
     // SCROLL GUIDE CONTROLLER
     const balairungScrollArea = showtimeModal.querySelector('.modal-scroll-area');
@@ -1129,6 +1212,23 @@
       });
     }
 
+    const kcmScrollArea = kcmModal ? kcmModal.querySelector('.modal-scroll-area') : null;
+    const scrollGuideKcm = document.getElementById('scrollGuideKcm');
+    if (kcmScrollArea && scrollGuideKcm) {
+      function checkKcmScroll() {
+        const isNearBottom = kcmScrollArea.scrollTop + kcmScrollArea.clientHeight >= kcmScrollArea.scrollHeight - 30;
+        if (isNearBottom) {
+          scrollGuideKcm.classList.add('is-hidden');
+        } else {
+          scrollGuideKcm.classList.remove('is-hidden');
+        }
+      }
+      kcmScrollArea.addEventListener('scroll', checkKcmScroll);
+      scrollGuideKcm.addEventListener('click', () => {
+        kcmScrollArea.scrollBy({ top: 260, behavior: 'smooth' });
+      });
+    }
+
     // OPEN FLOATING MODAL WHEN BALAIRUNG SARI IS CLICKED
     if (balairungCard) {
       balairungCard.addEventListener('click', () => {
@@ -1153,6 +1253,18 @@
       });
     }
 
+    // OPEN FLOATING MODAL WHEN KCM IS CLICKED
+    if (kcmCard) {
+      kcmCard.addEventListener('click', () => {
+        kcmModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        if (kcmScrollArea && scrollGuideKcm) {
+          kcmScrollArea.scrollTop = 0;
+          setTimeout(checkKcmScroll, 50);
+        }
+      });
+    }
+
     // CLOSE BALAIRUNG MODAL
     function closeModal() {
       showtimeModal.classList.remove('is-open');
@@ -1162,6 +1274,12 @@
     // CLOSE BATULICIN MODAL
     function closeBatulicinModal() {
       batulicinModal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    // CLOSE KCM MODAL
+    function closeKcmModal() {
+      kcmModal.classList.remove('is-open');
       document.body.style.overflow = '';
     }
 
@@ -1179,10 +1297,20 @@
       });
     }
 
+    if (modalKcmClose) {
+      modalKcmClose.addEventListener('click', closeKcmModal);
+    }
+    if (kcmModal) {
+      kcmModal.addEventListener('click', (e) => {
+        if (e.target === kcmModal) closeKcmModal();
+      });
+    }
+
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (showtimeModal.classList.contains('is-open')) closeModal();
         if (batulicinModal && batulicinModal.classList.contains('is-open')) closeBatulicinModal();
+        if (kcmModal && kcmModal.classList.contains('is-open')) closeKcmModal();
       }
     });
 
@@ -1224,6 +1352,26 @@
       });
     }
 
+    // TIME CHIP SELECTION (KCM)
+    if (kcmModal) {
+      const kcmChips = kcmModal.querySelectorAll('.time-chip');
+      kcmChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          kcmChips.forEach(c => c.classList.remove('is-active'));
+          chip.classList.add('is-active');
+
+          const pkg = chip.dataset.pkg;
+          const time = chip.dataset.time;
+          selectedKcmUrl = chip.dataset.url;
+
+          // Activate button and update text
+          btnBuyKcmTicket.removeAttribute('disabled');
+          btnBuyKcmTicket.classList.add('is-active');
+          btnBuyKcmText.textContent = `Buy Ticket · ${pkg} (${time} WITA) →`;
+        });
+      });
+    }
+
     // REDIRECT TO TICKETING URL ON CLICK
     btnBuyTicket.addEventListener('click', () => {
       if (selectedTicketUrl) {
@@ -1235,6 +1383,14 @@
       btnBuyBatulicinTicket.addEventListener('click', () => {
         if (selectedBatulicinUrl) {
           window.open(selectedBatulicinUrl, '_blank', 'noopener,noreferrer');
+        }
+      });
+    }
+
+    if (btnBuyKcmTicket) {
+      btnBuyKcmTicket.addEventListener('click', () => {
+        if (selectedKcmUrl) {
+          window.open(selectedKcmUrl, '_blank', 'noopener,noreferrer');
         }
       });
     }

@@ -75,6 +75,27 @@ def sync():
         if 'batulicin-bulik' not in data:
             data['batulicin-bulik'] = {'remaining': 93, 'text': 'sisa 93 kursi'}
 
+    # BanuaTix - Kota Cinema Mall Banjarmasin
+    try:
+        sb_url = "https://evpfginwkdszovojhbfh.supabase.co/rest/v1/seat_reservations?screening_id=eq.a1c92163-cb20-4589-8d81-bca5b7ed4692&select=*"
+        sb_key = "sb_publishable_PVnbFh8a3BGNqlLiPyU6vA_QeVMcGGS"
+        req = urllib.request.Request(sb_url, headers={
+            'apikey': sb_key,
+            'Authorization': 'Bearer ' + sb_key,
+            'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'
+        })
+        reserved = json.loads(urllib.request.urlopen(req, timeout=5).read().decode('utf-8'))
+        tot = 205
+        rem = max(0, tot - len(reserved))
+        data['kcm-bulik'] = {
+            'remaining': rem,
+            'text': f"sisa {rem} kursi" if rem > 0 else "tiket habis",
+            'raw': f"{rem} dari {tot}"
+        }
+    except Exception:
+        if 'kcm-bulik' not in data:
+            data['kcm-bulik'] = {'remaining': 205, 'text': 'sisa 205 kursi', 'raw': '205 dari 205'}
+
     payload = {
         'status': 'success',
         'timestamp': int(time.time()),
