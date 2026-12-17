@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "timestamp": 1797475691,
+  "timestamp": 1797497870,
   "data": {
     "13": {
       "remaining": 205,
@@ -41,6 +41,10 @@
       "remaining": 205,
       "text": "sisa 205 kursi",
       "raw": "205 dari 205"
+    },
+    "pirunduk": {
+      "remaining": 997,
+      "text": "sisa 997 tiket"
     }
   }
 }
